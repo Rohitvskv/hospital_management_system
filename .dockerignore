@@ -1,0 +1,14 @@
+target/*
+!target/HospitalManagementSystem-0.0.1-SNAPSHOT.jar
+.build-cache
+.env
+.local-data
+backups
+.git
+.gitignore
+.idea
+.vscode
+*.log
+*.iml
+tmp
+.DS_Store

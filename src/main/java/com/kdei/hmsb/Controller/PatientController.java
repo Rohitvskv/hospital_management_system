@@ -1,0 +1,52 @@
+package com.kdei.hmsb.Controller;
+
+import com.kdei.hmsb.dto.AppointmentBookingRequest;
+import com.kdei.hmsb.model.Appointment;
+import com.kdei.hmsb.model.LabTest;
+import com.kdei.hmsb.model.Prescription;
+import com.kdei.hmsb.service.HospitalService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/patient")
+public class PatientController {
+    private final HospitalService hospitalService;
+
+    public PatientController(HospitalService hospitalService) {
+        this.hospitalService = hospitalService;
+    }
+
+    @PreAuthorize("hasRole('PATIENT')")
+    @PostMapping("/appointments")
+    public ResponseEntity<Appointment> bookAppointment(@Valid @RequestBody AppointmentBookingRequest req, Authentication auth) {
+        Appointment a = hospitalService.bookAppointment(auth.getName(), req);
+        return ResponseEntity.ok(a);
+    }
+
+    @PreAuthorize("hasRole('PATIENT')")
+    @GetMapping("/appointments")
+    public ResponseEntity<List<Appointment>> myAppointments(Authentication auth, @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        return ResponseEntity.ok(hospitalService.getPatientAppointments(auth.getName(), page, size));
+    }
+
+    @PreAuthorize("hasRole('PATIENT')")
+    @GetMapping("/prescriptions")
+    public ResponseEntity<List<Prescription>> myPrescriptions(Authentication auth, @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        return ResponseEntity.ok(hospitalService.getPatientPrescriptions(auth.getName(), page, size));
+    }
+
+    @PreAuthorize("hasRole('PATIENT')")
+    @GetMapping("/lab-results")
+    public ResponseEntity<List<LabTest>> myLabResults(Authentication auth, @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        return ResponseEntity.ok(hospitalService.getPatientLabResults(auth.getName(), page, size));
+    }
+}
