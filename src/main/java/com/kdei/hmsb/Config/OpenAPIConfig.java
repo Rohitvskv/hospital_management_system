@@ -3,7 +3,6 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
-import io.swagger.v3.oas.models.info.License;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import io.swagger.v3.oas.models.security.SecurityScheme;
@@ -29,8 +28,7 @@ public class OpenAPIConfig {
                         .version("1.0.0")
                         .description("A fully featured Hospital Management System built using Spring Boot. \n" +
                                 "Includes JWT Authentication, Role-Based Access Control (RBAC), and modules for Admin, Doctor, Patient, Receptionist, Lab Technician, and Pharmacist.")
-                        .contact(new Contact().name("HIRTHIKHA K").email("hirthi26@gmail.com"))
-                        .license(new License().name("Apache 2.0").url("http://apache.org"))
+                        .contact(new Contact().name("ROHIT VISHWAKARMA").email("rohitvskv7@gmail.com"))
                 );
     }
 
